@@ -1,0 +1,100 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #1f6f64; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8fd0c4; } }
+/* For the drawings: lines, bars and the land on the map. Words on a bar are --bar-ink */
+main.tool { --rule: color-mix(in srgb, var(--text) 16%, var(--bg)); --bar: color-mix(in srgb, var(--brand) 30%, var(--bg)); --bar-ink: var(--text); --land: color-mix(in srgb, var(--text) 13%, var(--bg)); }
+
+#tabs { grid-template-columns: repeat(4, auto); margin: 0; }
+@media (min-width: 960px) { #tabs { grid-template-columns: repeat(4, 8.5rem); } }
+@media (max-width: 480px) { #tabs span { padding: 0 0.4rem; font-size: 0.95rem; } }
+#view-chart, #view-look, #view-timelines, #view-learn { margin-top: 1.4rem; }
+#look-picks, #learn-picks { margin-bottom: 1.4rem; }
+
+/* Drawings fill the width, and are drawn at their real size, so their words stay readable */
+.drawing { margin: 1rem 0; }
+.drawing svg { display: block; max-width: 100%; height: auto; }
+.block { cursor: pointer; outline: none; }
+.block:focus-visible rect { stroke: var(--text); stroke-width: 3; }
+@media (hover: hover) { .block:hover rect { stroke: #000; stroke-width: 1.8; } }
+#chart-note { margin: 0.9rem 0 0; }
+#chart-note:empty { display: none; }
+#chart-key svg { vertical-align: -1px; }
+
+#look-older > h2, #learn-names h2 { margin-top: 1.8rem; }
+
+/* Look up */
+#find-extras { align-items: center; margin-bottom: 0; }
+#find-error { min-width: 48px; }
+#find-examples button { font-weight: 400; }
+.answer { margin-top: 1.4rem; padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--pill-bg); }
+.answer h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+.answer p { margin: 0.4rem 0 0; }
+.chance { display: grid; grid-template-columns: minmax(0, 9.5rem) 1fr 3.4rem; align-items: center; gap: 0.8rem; padding: 0.35rem 0; }
+.chance b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.chance .meter { height: 14px; border-radius: 7px; }
+.chance .meter span { border-radius: 7px; background: var(--unit); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35); }
+#found h3, #then h3, #unit-body h3 { margin: 1.4rem 0 0.3rem; font-size: 1.05rem; }
+
+/* What it's in, from big to small, and names to tap */
+.steps { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 0; }
+.tool .unit-chip { min-height: 38px; padding: 0.1rem 0.9rem; border: 1px solid rgb(0 0 0 / 0.35); background: var(--unit); color: var(--unit-ink); font-weight: 500; }
+@media (hover: hover) { .tool .unit-chip:hover { background: var(--unit); text-decoration: underline; } }
+
+/* What was going on */
+.going-on { margin: 0; }
+.going-on div { padding: 0.55rem 0; }
+.going-on div + div { border-top: 1px solid var(--pill-bg); }
+.going-on dt { font-weight: 600; }
+.going-on dt .muted { font-weight: 400; }
+.going-on dd { margin: 0; }
+
+/* Tables */
+.wide-table { overflow-x: auto; margin: 1rem 0; }
+.wide-table table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; }
+.wide-table :is(th, td) { padding: 0.5rem 0.9rem 0.5rem 0; border-bottom: 1px solid var(--pill-bg); text-align: left; vertical-align: top; }
+.wide-table th { font-weight: 600; }
+.wide-table .number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wide-table tr.picked td { background: var(--pill-bg); }
+#older-table th { white-space: nowrap; }
+#other-names td:last-child { min-width: 14rem; }
+:is(#size-table, #other-names) .muted { display: block; font-size: 0.9rem; }
+
+/* Timelines */
+#lanes { margin-top: 1rem; }
+#timeline-moves button { min-width: 52px; font-size: 1.15rem; }
+#timeline { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }  /* up and down still scrolls the page */
+#timeline:active { cursor: grabbing; }
+#timeline:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+.item { cursor: pointer; }
+
+/* Practice */
+#question { margin-top: 1.4rem; }
+#question h2 { margin-top: 0; font-size: 1.35rem; line-height: 1.35; }
+.colour-asked { width: 100%; max-width: 14rem; height: 5rem; margin: 0 0 1rem; border: 1px solid rgb(0 0 0 / 0.35); border-radius: 14px; background: var(--unit); }
+.replies { display: grid; gap: 0.6rem; }
+.tool .replies button { justify-content: flex-start; min-height: 50px; border-radius: 14px; font-weight: 500; text-align: left; }
+.tool .replies button:disabled { border: 2px solid transparent; background: var(--btn-bg); color: var(--text); }
+.tool .replies button.right { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
+.tool .replies button.wrong { border: 2px dashed var(--danger); }
+#question .answer { margin-top: 1rem; }
+
+/* Golden spikes */
+#map svg { width: 100%; border-radius: 14px; background: color-mix(in srgb, var(--brand) 9%, var(--bg)); }
+.spike-dot { cursor: pointer; }
+
+/* Names */
+.memory-aid { font-size: 1.15rem; font-weight: 600; }
+
+/* One unit */
+#unit { width: min(40rem, calc(100% - 1.5rem)); }
+#unit-name { outline: none; }  /* it only takes the focus so the Done button isn't ringed */
+.unit-colour { height: 14px; border-radius: 7px; background: var(--unit); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35); }
+.facts { margin: 0; }
+.facts div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.8rem; padding: 0.45rem 0; }
+.facts div + div { border-top: 1px solid var(--pill-bg); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+
+}
